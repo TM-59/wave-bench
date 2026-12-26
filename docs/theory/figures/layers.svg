@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Rays through two stacks of layers</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-2.5</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-3</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">-0.5</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">-2</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">1.5</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">-1</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">3.5</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">5.5</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">1</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">7.5</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">2</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">9.5</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">3</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">x</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">y</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#999" stroke-width="2" points="70.0,204.0 337.8,204.0 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="70.0,225.3 337.8,225.3 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="70.0,262.7 337.8,262.7 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="70.0,278.7 337.8,278.7 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="358.8,204.0 700.0,204.0 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="358.8,230.7 700.0,230.7 "/>
+<polyline fill="none" stroke="#999" stroke-width="2" points="358.8,257.3 700.0,257.3 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="182.1,150.7 201.2,204.0 206.2,225.3 217.1,262.7 220.1,278.7 234.1,332.0 "/>
+<circle cx="182.1" cy="150.7" r="3.5" fill="#1f77b4"/>
+<circle cx="201.2" cy="204.0" r="3.5" fill="#1f77b4"/>
+<circle cx="206.2" cy="225.3" r="3.5" fill="#1f77b4"/>
+<circle cx="217.1" cy="262.7" r="3.5" fill="#1f77b4"/>
+<circle cx="220.1" cy="278.7" r="3.5" fill="#1f77b4"/>
+<circle cx="234.1" cy="332.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="157.2,150.7 201.2,204.0 211.2,225.3 234.5,262.7 240.5,278.7 269.4,332.0 "/>
+<circle cx="157.2" cy="150.7" r="3.5" fill="#2ca02c"/>
+<circle cx="201.2" cy="204.0" r="3.5" fill="#2ca02c"/>
+<circle cx="211.2" cy="225.3" r="3.5" fill="#2ca02c"/>
+<circle cx="234.5" cy="262.7" r="3.5" fill="#2ca02c"/>
+<circle cx="240.5" cy="278.7" r="3.5" fill="#2ca02c"/>
+<circle cx="269.4" cy="332.0" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="2" points="110.3,150.7 201.2,204.0 216.1,225.3 254.4,262.7 263.1,278.7 307.9,332.0 "/>
+<circle cx="110.3" cy="150.7" r="3.5" fill="#9467bd"/>
+<circle cx="201.2" cy="204.0" r="3.5" fill="#9467bd"/>
+<circle cx="216.1" cy="225.3" r="3.5" fill="#9467bd"/>
+<circle cx="254.4" cy="262.7" r="3.5" fill="#9467bd"/>
+<circle cx="263.1" cy="278.7" r="3.5" fill="#9467bd"/>
+<circle cx="307.9" cy="332.0" r="3.5" fill="#9467bd"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="359.2,150.7 421.8,204.0 469.3,230.7 516.9,204.0 579.4,150.7 "/>
+<circle cx="359.2" cy="150.7" r="3.5" fill="#d62728"/>
+<circle cx="421.8" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="469.3" cy="230.7" r="3.5" fill="#d62728"/>
+<circle cx="516.9" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="579.4" cy="150.7" r="3.5" fill="#d62728"/>
+</g>
+<rect x="470" y="48" width="224" height="98" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#999" stroke-width="2"/><text x="498" y="64" fill="#222">interfaces</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#1f77b4" stroke-width="2"/><text x="498" y="82" fill="#222">20 degrees</text>
+<line x1="476" y1="96" x2="492" y2="96" stroke="#2ca02c" stroke-width="2"/><text x="498" y="100" fill="#222">40 degrees</text>
+<line x1="476" y1="114" x2="492" y2="114" stroke="#9467bd" stroke-width="2"/><text x="498" y="118" fill="#222">60 degrees</text>
+<line x1="476" y1="132" x2="492" y2="132" stroke="#d62728" stroke-width="2"/><text x="498" y="136" fill="#222">50 degrees, reflected at n = 1.0</text>
+</svg>
