@@ -37,11 +37,11 @@ flowchart TD
 
 | Test | What is compared | Tolerance |
 |---|---|---|
-| `test_fermat_path_obeys_snell` | crossing that minimises the optical path, four index pairs: $n_1\sin\theta_1 - n_2\sin\theta_2$, and $\theta_2$ against `snell_angle` | $10^{-7}$; $10^{-6}$ rad |
-| `test_vector_refraction_matches_snell` | vector tracer, $\theta_1 = 0$–89°, four index pairs: length and angle of $\hat t$ against Snell's law | $10^{-14}$; $10^{-12}$ rad |
-| `test_total_internal_reflection_beyond_critical_angle` | glass → air $\theta_c$ against 41.8103149°; transmitted just below, reflected just above; reflection angle | $10^{-9}$ rad; $10^{-12}$ rad |
-| `test_fresnel_energy_and_limits` | $R + T$ against 1; normal incidence against $((n_1 - n_2)/(n_1 + n_2))^2$; $R_p$ at Brewster's angle; $R$ beyond $\theta_c$ | $10^{-12}$; $10^{-12}$; $10^{-20}$; exact |
-| `test_layered_ray_keeps_invariant` | $n_k\sin\theta_k$ along the ray, exit angle, slab shift against $h\sin(\theta_0 - \theta_1)/\cos\theta_1$, return angle after reflection | $10^{-12}$ |
+| `test_fermat_path_obeys_snell` | crossing that minimises the optical path, four index pairs: $n_1\sin\theta_1 - n_2\sin\theta_2$, and $\theta_2$ against `snell_angle` | 1e-7; 1e-6 rad |
+| `test_vector_refraction_matches_snell` | vector tracer, $\theta_1 = 0$–89°, four index pairs: length and angle of $\hat t$ against Snell's law | 1e-14; 1e-12 rad |
+| `test_total_internal_reflection_beyond_critical_angle` | glass → air $\theta_c$ against 41.8103149°; transmitted just below, reflected just above; reflection angle | 1e-9 rad; 1e-12 rad |
+| `test_fresnel_energy_and_limits` | $R + T$ against 1; normal incidence against $((n_1 - n_2)/(n_1 + n_2))^2$; $R_p$ at Brewster's angle; $R$ beyond $\theta_c$ | 1e-12; 1e-12; 1e-20; exact |
+| `test_layered_ray_keeps_invariant` | $n_k\sin\theta_k$ along the ray, exit angle, slab shift against $h\sin(\theta_0 - \theta_1)/\cos\theta_1$, return angle after reflection | 1e-12 |
 
 ## Public functions that state no law
 

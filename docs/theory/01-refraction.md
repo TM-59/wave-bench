@@ -21,7 +21,7 @@ $\mathcal{L}(x) = n_1\sqrt{(x - x_A)^2 + y_A^2} + n_2\sqrt{(x_B - x)^2 + y_B^2}$
 
 **Code.** `snell_angle` in `src/refraction.c` solves the law for $\theta_2$; `optical_path` evaluates $\mathcal{L}(x)$; `fermat_crossing` finds its minimum by golden-section search without using Snell's law.
 
-**Tests.** `test_fermat_path_obeys_snell`: for four index pairs and several end points, the crossing found by minimising the optical path must satisfy $|n_1 \sin\theta_1 - n_2 \sin\theta_2| \le 10^{-7}$, and must agree with `snell_angle` to $10^{-6}$ rad.
+**Tests.** `test_fermat_path_obeys_snell`: for four index pairs and several end points, the crossing found by minimising the optical path must satisfy $|n_1 \sin\theta_1 - n_2 \sin\theta_2| \le 10^{-7}$, and must agree with `snell_angle` to 1e-6 rad.
 
 ## S02 — The vector form of refraction
 
@@ -41,7 +41,7 @@ $\hat t$ is a unit vector in the plane of $\hat d$ and $\hat n$, and its angle t
 
 **Code.** `refract_vector` in `src/refraction.c`.
 
-**Tests.** `test_vector_refraction_matches_snell`: for four index pairs and $\theta_1$ from 0 to 89°, the direction returned has unit length to $10^{-14}$ and its angle matches Snell's law to $10^{-12}$ rad.
+**Tests.** `test_vector_refraction_matches_snell`: for four index pairs and $\theta_1$ from 0 to 89°, the direction returned has unit length to 1e-14 and its angle matches Snell's law to 1e-12 rad.
 
 ## S03 — The critical angle and total internal reflection
 
@@ -61,7 +61,7 @@ for $\theta_1 > \theta_c$ all the light is reflected, with angle of reflection e
 
 **Code.** `critical_angle` and `refract_vector` (which returns the reflected direction and reports total internal reflection) in `src/refraction.c`.
 
-**Tests.** `test_total_internal_reflection_beyond_critical_angle`: glass → air $\theta_c$ against 41.8103149° (to $10^{-9}$ rad); rays $10^{-6}$ rad below $\theta_c$ are transmitted, rays $10^{-6}$ rad above are reflected with the angle of reflection equal to the angle of incidence to $10^{-12}$; no ray from air into glass is ever reflected; `critical_angle` is undefined for $n_1 \le n_2$.
+**Tests.** `test_total_internal_reflection_beyond_critical_angle`: glass → air $\theta_c$ against 41.8103149° (to 1e-9 rad); rays 1e-6 rad below $\theta_c$ are transmitted, rays 1e-6 rad above are reflected with the angle of reflection equal to the angle of incidence to 1e-12; no ray from air into glass is ever reflected; `critical_angle` is undefined for $n_1 \le n_2$.
 
 ## S04 — How much is reflected: the Fresnel equations
 
@@ -81,7 +81,7 @@ and the transmitted fractions are $T = \frac{n_2\cos\theta_2}{n_1\cos\theta_1} t
 
 **Code.** `fresnel` and `brewster_angle` in `src/refraction.c`.
 
-**Tests.** `test_fresnel_energy_and_limits`: $R + T = 1$ to $10^{-12}$ for both polarisations over 0–89.9° and four index pairs; normal-incidence $R = 0.04$ for air → glass to $10^{-12}$; $R_p(\theta_B) < 10^{-20}$; $R_s = R_p = 1$ beyond the critical angle.
+**Tests.** `test_fresnel_energy_and_limits`: $R + T = 1$ to 1e-12 for both polarisations over 0–89.9° and four index pairs; normal-incidence $R = 0.04$ for air → glass to 1e-12; $R_p(\theta_B) < 10^{-20}$; $R_s = R_p = 1$ beyond the critical angle.
 
 ## S05 — Rays through a stack of layers keep $n \sin\theta$
 
@@ -97,4 +97,4 @@ and the transmitted fractions are $T = \frac{n_2\cos\theta_2}{n_1\cos\theta_1} t
 
 **Code.** `trace_layers` in `src/refraction.c`, which applies `refract_vector` at each interface.
 
-**Tests.** `test_layered_ray_keeps_invariant`: $n_k \sin\theta_k$ is constant along the ray to $10^{-12}$ and the exit angle matches $\arcsin(n_0\sin\theta_0/n_N)$; the slab's exit angle equals the entry angle and its sideways shift matches $d$ to $10^{-12}$; the totally reflected ray returns into the first medium at $\theta_0$.
+**Tests.** `test_layered_ray_keeps_invariant`: $n_k \sin\theta_k$ is constant along the ray to 1e-12 and the exit angle matches $\arcsin(n_0\sin\theta_0/n_N)$; the slab's exit angle equals the entry angle and its sideways shift matches $d$ to 1e-12; the totally reflected ray returns into the first medium at $\theta_0$.
