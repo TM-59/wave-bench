@@ -53,3 +53,9 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# Build output of this repository
+/test_refraction
+/theory_figs
+__pycache__/
+test-results/

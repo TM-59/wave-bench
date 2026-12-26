@@ -1,0 +1,29 @@
+name: ci
+# Lightweight pull request gate only: build, unit tests against theory and the theory handbook check.
+# No push trigger and no schedule.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "scripts/**"
+      - "docs/theory/**"
+      - "Makefile"
+      - ".github/workflows/ci.yml"
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: make all
+      - name: Tests against theory
+        run: make test
+      - name: Theory handbook check
+        run: make theory-check
