@@ -1,0 +1,6 @@
+# clang-format's LLVM style with a four-space indent, function braces on their own line and a
+# 100-column limit.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+BreakBeforeBraces: Linux
