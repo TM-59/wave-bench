@@ -46,7 +46,7 @@ The modes with a node where the string was plucked are missing.
 
 ![Overtones of the plucked string](figures/strings-spectrum.svg)
 
-*Figure: $|b_n|/h$ of the same string, from the motion of one point (dots) and from the formula (circles joined by the line). Modes 4 and 8 are missing.*
+*Figure: $|b_n|/h$ of the same string, from the motion of one point (dots) and from the formula (corners of the line). Modes 4 and 8 are missing.*
 
 **Assumptions and where they break.** As S18; without friction, so the string never falls silent.
 

@@ -92,3 +92,40 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | particle gradient | r / l = 0.030 | drift -3000.3368 m/s, 1.000112 of v r / 2 l |
 | particle gradient | r / l = 0.100 | drift -10012.5546 m/s, 1.001255 of v r / 2 l |
 | particle gradient | r / l = 0.300 | drift -30353.5712 m/s, 1.011786 of v r / 2 l |
+| strings modes | n = 1 | measured 109.987747 Hz at C = 1, 109.987532 Hz at C = 0.9 (200 segments), n v / 2 L = 109.987747 Hz |
+| strings modes | n = 2 | measured 219.975493 Hz at C = 1, 219.973775 Hz at C = 0.9 (200 segments), n v / 2 L = 219.975493 Hz |
+| strings modes | n = 3 | measured 329.963241 Hz at C = 1, 329.957439 Hz at C = 0.9 (200 segments), n v / 2 L = 329.963240 Hz |
+| strings modes | n = 4 | measured 439.950986 Hz at C = 1, 439.937228 Hz at C = 0.9 (200 segments), n v / 2 L = 439.950986 Hz |
+| strings dispersion | C = 0.20, 10 points per wavelength | too low by 1.5741e-02 (formula 1.5741e-02) |
+| strings dispersion | C = 0.20, 20 points per wavelength | too low by 3.9447e-03 (formula 3.9447e-03) |
+| strings dispersion | C = 0.20, 40 points per wavelength | too low by 9.8677e-04 (formula 9.8677e-04) |
+| strings dispersion | C = 0.20, 80 points per wavelength | too low by 2.4673e-04 (formula 2.4673e-04) |
+| strings dispersion | C = 0.20, 160 points per wavelength | too low by 6.1684e-05 (formula 6.1684e-05) |
+| strings dispersion | C = 0.20, 320 points per wavelength | too low by 1.5421e-05 (formula 1.5421e-05) |
+| strings dispersion | C = 0.70, 10 points per wavelength | too low by 8.5319e-03 (formula 8.5314e-03) |
+| strings dispersion | C = 0.70, 20 points per wavelength | too low by 2.1060e-03 (formula 2.1061e-03) |
+| strings dispersion | C = 0.70, 40 points per wavelength | too low by 5.2487e-04 (formula 5.2487e-04) |
+| strings dispersion | C = 0.70, 80 points per wavelength | too low by 1.3111e-04 (formula 1.3112e-04) |
+| strings dispersion | C = 0.70, 160 points per wavelength | too low by 3.2772e-05 (formula 3.2772e-05) |
+| strings dispersion | C = 0.70, 320 points per wavelength | too low by 8.1927e-06 (formula 8.1927e-06) |
+| strings dispersion | C = 0.95, 10 points per wavelength | too low by 1.6644e-03 (formula 1.6622e-03) |
+| strings dispersion | C = 0.95, 20 points per wavelength | too low by 4.0419e-04 (formula 4.0451e-04) |
+| strings dispersion | C = 0.95, 40 points per wavelength | too low by 1.0048e-04 (formula 1.0046e-04) |
+| strings dispersion | C = 0.95, 80 points per wavelength | too low by 2.5074e-05 (formula 2.5073e-05) |
+| strings dispersion | C = 0.95, 160 points per wavelength | too low by 6.2653e-06 (formula 6.2657e-06) |
+| strings dispersion | C = 0.95, 320 points per wavelength | too low by 1.5663e-06 (formula 1.5663e-06) |
+| strings spectrum | mode 1 | measured 0.7642129, formula 0.7642122 |
+| strings spectrum | mode 2 | measured 0.2701907, formula 0.2701898 |
+| strings spectrum | mode 3 | measured 0.0849131, formula 0.0849125 |
+| strings spectrum | mode 4 | measured 0.0000000, formula 0.0000000 |
+| strings spectrum | mode 5 | measured 0.0305691, formula 0.0305685 |
+| strings spectrum | mode 6 | measured 0.0300220, formula 0.0300211 |
+| strings spectrum | mode 7 | measured 0.0155968, formula 0.0155962 |
+| strings spectrum | mode 8 | measured 0.0000000, formula 0.0000000 |
+| strings spectrum | mode 9 | measured 0.0094353, formula 0.0094347 |
+| strings spectrum | mode 10 | measured 0.0108085, formula 0.0108076 |
+| strings spectrum | mode 11 | measured 0.0063164, formula 0.0063158 |
+| strings spectrum | mode 12 | measured 0.0000000, formula 0.0000000 |
+| strings beats | 109.9877 Hz and 110.5363 Hz | measured 1.822611 s, from the difference 1.822919 s |
+| strings beats | 109.9877 Hz and 111.6254 Hz | measured 0.610557 s, from the difference 0.610640 s |
+| strings beats | 109.9877 Hz and 104.3435 Hz | measured 0.177092 s, from the difference 0.177173 s |
