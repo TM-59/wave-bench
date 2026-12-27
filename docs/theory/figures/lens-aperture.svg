@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Focus error of a biconvex lens</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-3</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-6</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">-2.5</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">-5</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">-2</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">-4</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">-1.5</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">-3</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">-1</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">-2</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">-0.5</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">-1</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">0</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">log10 of h / f</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 of f / s' - 1</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#555555" stroke-width="2" points="70.0,352.2 700.0,32.2 "/>
+<circle cx="70.0" cy="352.2" r="3.5" fill="#d62728"/>
+<circle cx="112.0" cy="330.8" r="3.5" fill="#d62728"/>
+<circle cx="154.0" cy="309.5" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="288.2" r="3.5" fill="#d62728"/>
+<circle cx="238.0" cy="266.8" r="3.5" fill="#d62728"/>
+<circle cx="280.0" cy="245.5" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="224.2" r="3.5" fill="#d62728"/>
+<circle cx="364.0" cy="202.8" r="3.5" fill="#d62728"/>
+<circle cx="406.0" cy="181.4" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="159.9" r="3.5" fill="#d62728"/>
+<circle cx="490.0" cy="138.1" r="3.5" fill="#d62728"/>
+<circle cx="532.0" cy="115.6" r="3.5" fill="#d62728"/>
+<circle cx="574.0" cy="91.0" r="3.5" fill="#d62728"/>
+</g>
+<rect x="76" y="48" width="224" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="82" y1="60" x2="98" y2="60" stroke="#555555" stroke-width="2"/><text x="104" y="64" fill="#222">third-order theory</text>
+<circle cx="90" cy="78" r="4" fill="#d62728"/><text x="104" y="82" fill="#222">traced rays</text>
+</svg>

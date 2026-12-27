@@ -3,15 +3,16 @@
  * Every curve and ray is computed by src/refraction.c; nothing is drawn by hand. */
 #include "../src/refraction.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
 
 static const double DEG = 3.14159265358979323846 / 180;
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -61,7 +62,7 @@ static int fermat(void)
     }
     Chart c = {"Optical path from A = (-1, 1) to B = (1, -1)", "crossing point x",
                "optical path n1 |AP| + n2 |PB|", -1, 1, 2.5, 4.5, NULL, 0, 4};
-    return svg_plot(path("fermat.svg"), &c, s, 6);
+    return svg_plot(fig_path("fermat.svg"), &c, s, 6);
 }
 
 static int refraction(void)
@@ -103,7 +104,7 @@ static int refraction(void)
     Chart c = {"Refraction angle (lines: Snell's law, dots: vector tracer)",
                "angle of incidence (degrees)", "angle of refraction (degrees)", 0, 90, 0, 90, NULL,
                0, 6};
-    return svg_plot(path("refraction.svg"), &c, s, 8);
+    return svg_plot(fig_path("refraction.svg"), &c, s, 8);
 }
 
 static int rays(void)
@@ -141,7 +142,7 @@ static int rays(void)
             transmitted, reflected, critical_angle(1.5, 1.0) / DEG);
     Chart c = {"Rays from a point in glass (n = 1.5) to air: critical angle 41.8 degrees", "x",
                "y", 0, 4.2, -1.05, 1.05, NULL, 0, 6};
-    return svg_plot(path("rays.svg"), &c, s, 1 + RAYS);
+    return svg_plot(fig_path("rays.svg"), &c, s, 1 + RAYS);
 }
 
 static int fresnel_figure(void)
@@ -170,7 +171,7 @@ static int fresnel_figure(void)
                    {"Rp, glass to air", t, r[3], 901, "#ff7f0e", SVG_LINE}};
     Chart c = {"Fresnel reflectance, n = 1.5", "angle of incidence (degrees)",
                "fraction of power reflected", 0, 90, 0, 1, NULL, 0, 6};
-    return svg_plot(path("fresnel.svg"), &c, s, 4);
+    return svg_plot(fig_path("fresnel.svg"), &c, s, 4);
 }
 
 static int layers(void)
@@ -221,7 +222,7 @@ static int layers(void)
     s[LINES + 3] = (Series){"50 degrees, reflected at n = 1.0", px[3], py[3], r.points, "#d62728",
                             SVG_LINE_DOTS};
     Chart c = {"Rays through two stacks of layers", "x", "y", -2.5, 9.5, -3, 3, NULL, 0, 6};
-    return svg_plot(path("layers.svg"), &c, s, LINES + 4);
+    return svg_plot(fig_path("layers.svg"), &c, s, LINES + 4);
 }
 
 int main(int argc, char **argv)
@@ -231,18 +232,19 @@ int main(int argc, char **argv)
         return 2;
     }
     snprintf(dir, sizeof dir, "%s", argv[1]);
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         return 1;
     }
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
                     "do not edit by hand.\n\n| Figure | Case | Value |\n|---|---|---|\n");
-    int rc = fermat() | refraction() | rays() | fresnel_figure() | layers();
+    int rc = fermat() | refraction() | rays() | fresnel_figure() | layers() |
+             figs_lens() | figs_rlc() | figs_induction() | figs_particle() | figs_strings();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");
         return 1;
     }
-    printf("theory_figs: wrote 5 figures and values.md to %s\n", dir);
+    printf("theory_figs: wrote the figures and values.md to %s\n", dir);
     return 0;
 }

@@ -136,23 +136,48 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         }
     }
     fprintf(fp, "</g>\n");
-    /* Legend in the top-right corner on a white card. */
-    double lx = ML + pw - 230;
+    /* Legend on a white card, in the first corner that covers the least of the data. */
     int named = 0;
     for (int s = 0; s < nseries; s++) {
         named += series[s].name != NULL;
     }
+    double lh = 18 * named + 8, lx = 0, ly = 0;
+    long least = -1;
+    for (int corner = 0; corner < 4 && named > 0; corner++) {
+        double cx = corner % 2 ? ML + 6 : ML + pw - 230, cy = corner / 2 ? MT + ph - lh - 4 : MT + 4;
+        long covered = 0;
+        for (int s = 0; s < nseries; s++) {
+            const Series *sr = &series[s];
+            for (int i = 0; i < sr->count; i++) {
+                /* 20 points along each segment, so that long straight lines count too */
+                int parts = i + 1 < sr->count && sr->style != SVG_DOTS ? 20 : 1;
+                for (int k = 0; k < parts; k++) {
+                    double f = k / 20.0, x = PX(sr->x[i]), y = PY(sr->y[i]);
+                    if (parts > 1) {
+                        x += f * (PX(sr->x[i + 1]) - x);
+                        y += f * (PY(sr->y[i + 1]) - y);
+                    }
+                    covered += x > cx - 6 && x < cx + 230 && y > cy - 6 && y < cy + lh + 6;
+                }
+            }
+        }
+        if (least < 0 || covered < least) {
+            least = covered;
+            lx = cx;
+            ly = cy;
+        }
+    }
     if (named > 0) {
         fprintf(fp,
-                "<rect x=\"%.0f\" y=\"%d\" width=\"224\" height=\"%d\" fill=\"#ffffff\" "
+                "<rect x=\"%.0f\" y=\"%.0f\" width=\"224\" height=\"%.0f\" fill=\"#ffffff\" "
                 "fill-opacity=\"0.9\" stroke=\"#ccc\"/>\n",
-                lx, MT + 4, 18 * named + 8);
+                lx, ly, lh);
     }
     for (int s = 0, row = 0; s < nseries; s++) {
         if (!series[s].name) {
             continue;
         }
-        double ky = MT + 16 + 18 * row++;
+        double ky = ly + 12 + 18 * row++;
         if (series[s].style == SVG_DOTS) {
             fprintf(fp, "<circle cx=\"%.0f\" cy=\"%.0f\" r=\"4\" fill=\"%s\"/>", lx + 14, ky,
                     series[s].color);

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Braking force along the tube</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-30</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">-20</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">1</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">-10</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">2</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">3</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">10</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">4</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">20</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">5</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">30</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">6</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">distance from the magnet (mm)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">force (mN)</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<circle cx="70.0" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="80.5" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="91.0" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="101.5" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="112.0" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="122.5" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="133.0" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="143.5" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="154.0" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="164.5" cy="363.5" r="3.5" fill="#1f77b4"/>
+<circle cx="175.0" cy="363.4" r="3.5" fill="#1f77b4"/>
+<circle cx="185.5" cy="363.1" r="3.5" fill="#1f77b4"/>
+<circle cx="196.0" cy="362.8" r="3.5" fill="#1f77b4"/>
+<circle cx="206.5" cy="362.2" r="3.5" fill="#1f77b4"/>
+<circle cx="217.0" cy="361.4" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="360.3" r="3.5" fill="#1f77b4"/>
+<circle cx="238.0" cy="358.5" r="3.5" fill="#1f77b4"/>
+<circle cx="248.5" cy="355.7" r="3.5" fill="#1f77b4"/>
+<circle cx="259.0" cy="351.6" r="3.5" fill="#1f77b4"/>
+<circle cx="269.5" cy="345.3" r="3.5" fill="#1f77b4"/>
+<circle cx="280.0" cy="335.7" r="3.5" fill="#1f77b4"/>
+<circle cx="290.5" cy="321.6" r="3.5" fill="#1f77b4"/>
+<circle cx="301.0" cy="301.5" r="3.5" fill="#1f77b4"/>
+<circle cx="311.5" cy="274.8" r="3.5" fill="#1f77b4"/>
+<circle cx="322.0" cy="243.3" r="3.5" fill="#1f77b4"/>
+<circle cx="332.5" cy="213.9" r="3.5" fill="#1f77b4"/>
+<circle cx="343.0" cy="200.3" r="3.5" fill="#1f77b4"/>
+<circle cx="353.5" cy="218.4" r="3.5" fill="#1f77b4"/>
+<circle cx="364.0" cy="271.8" r="3.5" fill="#1f77b4"/>
+<circle cx="374.5" cy="335.1" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="395.5" cy="335.1" r="3.5" fill="#1f77b4"/>
+<circle cx="406.0" cy="271.8" r="3.5" fill="#1f77b4"/>
+<circle cx="416.5" cy="218.4" r="3.5" fill="#1f77b4"/>
+<circle cx="427.0" cy="200.3" r="3.5" fill="#1f77b4"/>
+<circle cx="437.5" cy="213.9" r="3.5" fill="#1f77b4"/>
+<circle cx="448.0" cy="243.3" r="3.5" fill="#1f77b4"/>
+<circle cx="458.5" cy="274.8" r="3.5" fill="#1f77b4"/>
+<circle cx="469.0" cy="301.5" r="3.5" fill="#1f77b4"/>
+<circle cx="479.5" cy="321.6" r="3.5" fill="#1f77b4"/>
+<circle cx="490.0" cy="335.7" r="3.5" fill="#1f77b4"/>
+<circle cx="500.5" cy="345.3" r="3.5" fill="#1f77b4"/>
+<circle cx="511.0" cy="351.6" r="3.5" fill="#1f77b4"/>
+<circle cx="521.5" cy="355.7" r="3.5" fill="#1f77b4"/>
+<circle cx="532.0" cy="358.5" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="360.3" r="3.5" fill="#1f77b4"/>
+<circle cx="553.0" cy="361.4" r="3.5" fill="#1f77b4"/>
+<circle cx="563.5" cy="362.2" r="3.5" fill="#1f77b4"/>
+<circle cx="574.0" cy="362.8" r="3.5" fill="#1f77b4"/>
+<circle cx="584.5" cy="363.1" r="3.5" fill="#1f77b4"/>
+<circle cx="595.0" cy="363.4" r="3.5" fill="#1f77b4"/>
+<circle cx="605.5" cy="363.5" r="3.5" fill="#1f77b4"/>
+<circle cx="616.0" cy="363.7" r="3.5" fill="#1f77b4"/>
+<circle cx="626.5" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="637.0" cy="363.8" r="3.5" fill="#1f77b4"/>
+<circle cx="647.5" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="658.0" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="668.5" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="679.0" cy="363.9" r="3.5" fill="#1f77b4"/>
+<circle cx="689.5" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="700.0" cy="364.0" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="470" y="48" width="224" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="484" cy="60" r="4" fill="#1f77b4"/><text x="498" y="64" fill="#222">rings of 1 mm</text>
+</svg>

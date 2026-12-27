@@ -55,7 +55,7 @@ dkms.conf
 *.dwo
 
 # Build output of this repository
-/test_refraction
+/test_*
 /theory_figs
 __pycache__/
 test-results/

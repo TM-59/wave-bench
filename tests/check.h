@@ -22,8 +22,16 @@ static int checks, failures;
     do {                                                                                           \
         double g_ = (got), w_ = (want);                                                            \
         double r_ = fabs(g_ - w_) / fabs(w_);                                                      \
-        printf("  %-34s %12.6f vs %12.6f  rel %.4f (tol %.4f)\n", #got, g_, w_, r_, (double)(tol)); \
+        printf("  %-34s %15.9g vs %15.9g  rel %.2e (tol %.1e)\n", #got, g_, w_, r_, (double)(tol)); \
         CHECK(r_ <= (tol));                                                                        \
+    } while (0)
+
+/* got <= limit, for errors and drifts that should be small; both numbers are printed. */
+#define CHECK_LE(got, limit)                                                                       \
+    do {                                                                                           \
+        double g_ = (got), l_ = (limit);                                                           \
+        printf("  %-46s %.3e <= %.3e\n", #got, g_, l_);                                            \
+        CHECK(g_ <= l_);                                                                           \
     } while (0)
 
 #define RUN(test)                                                                                  \
