@@ -68,7 +68,7 @@ while its amplitude decays as $e^{-\gamma t}$: $Q/\pi$ oscillations for a factor
 
 **Code.** `rlc_ring_down` in `src/rlc.c` reads the zeros and the extremes of the current.
 
-**Tests.** `test_rlc_ring_down`: frequency and decay rate over five periods for $Q$ = 50, 10 and 2 within a relative $1 \times 10^{-6}$; the integrator's own damping, $h^6/144$ per step, stays below $10^{-8}$ of $\gamma$.
+**Tests.** `test_rlc_ring_down`: frequency and decay rate over five periods for $Q$ = 50, 10 and 2 within a relative $1 \times 10^{-6}$; the integrator's own damping, $h^6/144$ per step, is $h^5Q/72 = 2 \times 10^{-8}$ of $\gamma$ for $Q$ = 50.
 
 ## References
 
