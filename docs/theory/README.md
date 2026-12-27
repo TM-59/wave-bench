@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 1. [Snell's law and total internal reflection](01-refraction.md) — Fermat's principle, the vector form, the critical angle, the Fresnel equations, layered media
 2. [The thin lens](02-thin-lens.md) — image position and focal length, magnification, spherical aberration
 3. [The RLC circuit](03-rlc.md) — steady oscillation, resonance and quality factor, ringing down
+4. [Faraday induction](04-induction.md) — EMF and change of flux, the pulse of a passing magnet, magnetic braking
 
 ## How the pieces depend on each other
 
@@ -29,6 +30,8 @@ flowchart TD
     S06 --> S08["S08 spherical aberration grows as h^2"]
     S09["S09 RLC circuit: steady oscillation V / Z"] --> S10["S10 resonance at 1/sqrt(LC), width R/L"]
     S10 -. "width = 2 x decay rate" .- S11["S11 ringing down"]
+    S12["S12 Faraday: EMF = -dflux/dt"] --> S13["S13 pulse of a passing magnet"]
+    S12 --> S14["S14 magnetic braking in a tube"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -46,6 +49,9 @@ flowchart TD
 | S09 | The current in a driven RLC circuit is $V_0/\sqrt{R^2 + X^2}$ and lags by $\arctan(X/R)$ | [3](03-rlc.md) | `figures/rlc-phase.svg` | `src/rlc.c#rlc_rhs`, `src/rlc.c#rlc_measure`, `src/rlc.c#rlc_current`, `src/rlc.c#rlc_phase`, `src/ode.c#ode_rk4` | `tests/test_rlc.c#test_rk4_order`, `tests/test_rlc.c#test_rlc_steady_state` |
 | S10 | It is largest at $1/\sqrt{LC}$, with the width $R/L$ at half power | [3](03-rlc.md) | `figures/rlc-resonance.svg` | `src/rlc.c#rlc_resonance`, `src/rlc.c#rlc_quality`, `src/rlc.c#rlc_measured_peak`, `src/rlc.c#rlc_measured_half_power` | `tests/test_rlc.c#test_rlc_resonance_frequency`, `tests/test_rlc.c#test_rlc_width`, `tests/test_rlc.c#test_rlc_capacitor_peak` |
 | S11 | Without a source the oscillation decays at the rate $R/2L$ | [3](03-rlc.md) | `figures/rlc-ringing.svg` | `src/rlc.c#rlc_ring_down` | `tests/test_rlc.c#test_rlc_ring_down` |
+| S12 | The EMF around a ring is the change of the flux through it, and the force on the charges of a moving ring | [4](04-induction.md) | `figures/induction-flux.svg` | `src/induction.c#dipole_field`, `src/induction.c#coil_flux`, `src/induction.c#coil_emf`, `src/induction.c#coil_motional_emf`, `src/induction.c#axial_flux`, `src/induction.c#axial_emf` | `tests/test_induction.c#test_dipole_field`, `tests/test_induction.c#test_flux_through_a_coil`, `tests/test_induction.c#test_emf_is_the_change_of_flux` |
+| S13 | A passing magnet makes two pulses with peaks at $\pm a/2$ and an area that does not depend on the speed | [4](04-induction.md) | `figures/induction-pulse.svg` | `src/induction.c#coil_emf` | `tests/test_induction.c#test_emf_pulse` |
+| S14 | A conducting tube brakes a falling magnet with $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ times its speed | [4](04-induction.md) | `figures/induction-fall.svg`, `figures/induction-rings.svg` | `src/induction.c#brake_coefficient`, `src/induction.c#brake_terminal_speed`, `src/induction.c#brake_fall` | `tests/test_induction.c#test_magnetic_braking` |
 
 ## Checks and tolerances
 
@@ -67,6 +73,11 @@ flowchart TD
 | `test_rlc_width` | measured width at half power against $R/L$ and $\omega_0/\Delta\omega$ against $Q$; geometric mean against $\omega_0$ | 1e-4; 1e-5 (relative) |
 | `test_rlc_capacitor_peak` | peak of the capacitor voltage against $\omega_0\sqrt{1 - 1/2Q^2}$; its value at $\omega_0$ against $QV_0$ | 1e-6; 1e-5 (relative) |
 | `test_rlc_ring_down` | five free periods: frequency against $\omega_d$, decay rate against $R/2L$ | 1e-6 (relative) |
+| `test_dipole_field` | field on the axis and beside it | 1e-12 (relative) |
+| `test_flux_through_a_coil` | five positions on the axis: flux through a hemisphere against the formula | 1e-9 (relative) |
+| `test_emf_is_the_change_of_flux` | on the axis, beside it, tilted on a slanting path: $-\mathrm d\Phi/\mathrm dt$ against the line integral of the force | 1e-7 (relative) |
+| `test_emf_pulse` | 0.5 and 4 m/s: peak height; its place; area of a pulse against the flux; whole area | 1e-4; one step; 1e-6; 1e-6 |
+| `test_magnetic_braking` | sum over rings against $k$; speed after 1, 2, 20 time constants; energy balance | 1e-5; 1e-5; 1e-6 (relative) |
 
 ## Public functions that state no law
 
