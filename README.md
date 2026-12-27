@@ -70,6 +70,22 @@ A magnet moving near a ring and falling through a copper tube ([src/induction.c]
 | Braking force of the tube over the speed | $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ | 7.0e-7 | 1e-5 |
 | Heat and motion against the lost height | energy conservation | 4.0e-9 | 1e-6 |
 
+### A charged particle in E and B fields
+
+Electrons, protons and alpha particles under the Lorentz force, stepped by Boris's method ([src/particle.c](src/particle.c), theory in [docs/theory/05-charged-particle.md](docs/theory/05-charged-particle.md)): the cyclotron circle, the drift in crossed fields and the drift in a field with a gradient.
+
+![Circles of a proton](docs/theory/figures/particle-circles.svg)
+
+![Paths in crossed fields](docs/theory/figures/particle-drift.svg)
+
+| Check | Theory | Largest relative error | Tolerance |
+|---|---|---|---|
+| Radius, 1000 steps per turn | $mv/\lvert q\rvert B$ | 4.9e-6, the known error of the method | 1e-5 |
+| Period | $2\pi m/\lvert q\rvert B$ | 3.3e-6, the known error of the method | 1e-5 |
+| Drift in crossed fields, three particles, two initial velocities | $\mathbf E\times\mathbf B/B^2$ | 9e-14 | 1e-9 |
+| Drift with a gradient, $r/\ell = 0.01$ | $vr/2\ell$, opposite for opposite charges | 1.3e-5 | 1e-3 |
+| Speed after $10^5$ steps in a magnetic field | constant | 4e-15 | 1e-12 |
+
 ## Running
 
 ```sh
@@ -84,7 +100,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Waves, optics and electromagnetism: interference and diffraction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
+Waves, optics and electromagnetism: interference and diffraction, standing waves and the acoustic Doppler effect.
 
 ## License
 

@@ -239,7 +239,7 @@ int main(int argc, char **argv)
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
                     "do not edit by hand.\n\n| Figure | Case | Value |\n|---|---|---|\n");
     int rc = fermat() | refraction() | rays() | fresnel_figure() | layers() |
-             figs_lens() | figs_rlc() | figs_induction();
+             figs_lens() | figs_rlc() | figs_induction() | figs_particle();
     fclose(values);
     if (rc != 0) {
         fprintf(stderr, "theory_figs: could not write a figure\n");

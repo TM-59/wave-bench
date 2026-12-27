@@ -72,3 +72,23 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | induction fall | after 100 ms | 0.145554 m/s, 12.4106 mm; lost height 0.4565532 mJ = heat 0.4168297 mJ + motion 0.0397236 mJ |
 | induction fall | copper tube | k = 0.252440 kg/s from rings of 2 mm, 0.252440 from the formula; terminal speed 0.145728 m/s, time constant 14.8550 ms |
 | induction rings | rings of 1 mm up to 30 mm | together 36.78186 mN of the weight 36.78750 mN, 0.8695 of it within one radius |
+| particle circles | proton, 100 km/s, 0.1 T, 1000 steps per turn | radius 10.439736 mm (m v / q B = 10.439685), period 0.6559469 us (0.6559447) |
+| particle circles | proton, 200 km/s, 0.1 T, 1000 steps per turn | radius 20.879473 mm (m v / q B = 20.879370), period 0.6559469 us (0.6559447) |
+| particle circles | proton, 300 km/s, 0.1 T, 1000 steps per turn | radius 31.319209 mm (m v / q B = 31.319055), period 0.6559469 us (0.6559447) |
+| particle steps | 6 steps per turn | period too long by 8.5521e-02 |
+| particle steps | 10 steps per turn | period too long by 3.2075e-02 |
+| particle steps | 18 steps per turn | period too long by 1.0073e-02 |
+| particle steps | 32 steps per turn | period too long by 3.2045e-03 |
+| particle steps | 56 steps per turn | period too long by 1.0482e-03 |
+| particle steps | 100 steps per turn | period too long by 3.2890e-04 |
+| particle steps | 178 steps per turn | period too long by 1.0383e-04 |
+| particle steps | 316 steps per turn | period too long by 3.2945e-05 |
+| particle steps | 562 steps per turn | period too long by 1.0416e-05 |
+| particle drift | proton from rest, E = 20 kV/m, B = 0.1 T | mean velocity (200.000000, 0.000000) km/s |
+| particle drift | proton from 300 km/s, E = 20 kV/m, B = 0.1 T | mean velocity (200.000000, 0.000000) km/s |
+| particle drift | proton from 500 km/s, E = 20 kV/m, B = 0.1 T | mean velocity (200.000000, 0.000000) km/s |
+| particle gradient | r / l = 0.003 | drift -300.0003 m/s, 1.000001 of v r / 2 l |
+| particle gradient | r / l = 0.010 | drift -1000.0125 m/s, 1.000012 of v r / 2 l |
+| particle gradient | r / l = 0.030 | drift -3000.3368 m/s, 1.000112 of v r / 2 l |
+| particle gradient | r / l = 0.100 | drift -10012.5546 m/s, 1.001255 of v r / 2 l |
+| particle gradient | r / l = 0.300 | drift -30353.5712 m/s, 1.011786 of v r / 2 l |
