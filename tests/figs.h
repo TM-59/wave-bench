@@ -10,4 +10,7 @@ extern FILE *values;
 /* The path of a file in the figure directory; valid until the next call. */
 const char *fig_path(const char *name);
 
+/* One per model, in tests/figs_<model>.c. Returns 0. */
+int figs_lens(void);
+
 #endif

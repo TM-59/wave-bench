@@ -26,6 +26,21 @@ What `make test` compares with theory (measured on the current code):
 | Fresnel $R_p$ at Brewster's angle (56.31° air to glass) | 0 | 0 | 1e-20 |
 | Exit angle through a five-layer stack | equal to $\arcsin(n_0\sin\theta_0/n_4)$ | the law | 1e-12 rad |
 
+### The thin lens
+
+Rays traced by Snell's law through two spherical surfaces ([src/lens.c](src/lens.c), theory in [docs/theory/02-thin-lens.md](docs/theory/02-thin-lens.md)). The lens formula, the magnification and the third-order spherical aberration come out of the refraction.
+
+![Rays through a lens](docs/theory/figures/lens-rays.svg)
+
+![Spherical aberration against the shape](docs/theory/figures/lens-aberration.svg)
+
+| Check | Measured | Theory | Largest relative error | Tolerance |
+|---|---|---|---|---|
+| Image distance, four lenses, five object distances | crossing of traced rays | $1/s' = 1/f - 1/s$ | 2.0e-6 | 1e-5 |
+| Magnification, the same cases | height of the image point | $-s'/s$ | 2.0e-6 | 1e-5 |
+| Spherical aberration at $h = f/100$, three shapes, three object distances | $1/s'_h - 1/s'_0$ | third-order formula | 0.063 % | 1 % |
+| Shape with the least aberration, parallel light, $n = 1.5$ | $q$ = 0.71429 | $2(n^2 - 1)/(n + 2)$ = 0.71429 | 4e-6 | 1 % |
+
 ## Running
 
 ```sh
@@ -40,7 +55,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Waves, optics and electromagnetism: thin lenses, interference and diffraction, RLC resonance, Faraday induction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
+Waves, optics and electromagnetism: interference and diffraction, RLC resonance, Faraday induction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
 
 ## License
 

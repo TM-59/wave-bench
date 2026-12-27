@@ -25,3 +25,36 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | layers | 1.0, 1.5, 1.2, 1.8, 1.333 at 40 deg | exit 28.829923 deg, arcsin(n0 sin t0 / n4) = 28.829923 deg |
 | layers | 1.0, 1.5, 1.2, 1.8, 1.333 at 60 deg | exit 40.517591 deg, arcsin(n0 sin t0 / n4) = 40.517591 deg |
 | layers | 1.6, 1.4, 1.0, 1.4 at 50 deg | 1 reflection, returns at 50.000000 deg |
+| lens rays | object at (-150, 0), 5 mm lens | image at (304.0679, 0.0000) mm |
+| lens rays | object at (-150, 8), 5 mm lens | image at (299.6494, -15.6282) mm |
+| lens image | 28 traced images, h = 0.0002 f | largest relative error of s' 2.90e-06, of the magnification 2.81e-06 |
+| lens shape | q = -2.00, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 9.67757, third order 9.66667 |
+| lens shape | q = -1.75, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 8.16428, third order 8.15625 |
+| lens shape | q = -1.50, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 6.79746, third order 6.79167 |
+| lens shape | q = -1.25, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 5.57700, third order 5.57292 |
+| lens shape | q = -1.00, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 4.50281, third order 4.50000 |
+| lens shape | q = -0.75, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 3.57481, third order 3.57292 |
+| lens shape | q = -0.50, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 2.79291, third order 2.79167 |
+| lens shape | q = -0.25, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 2.15705, third order 2.15625 |
+| lens shape | q = 0.00, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.66718, third order 1.66667 |
+| lens shape | q = 0.25, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.32326, third order 1.32292 |
+| lens shape | q = 0.50, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.12526, third order 1.12500 |
+| lens shape | q = 0.75, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.07316, third order 1.07292 |
+| lens shape | q = 1.00, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.16694, third order 1.16667 |
+| lens shape | q = 1.25, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.40661, third order 1.40625 |
+| lens shape | q = 1.50, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 1.79218, third order 1.79167 |
+| lens shape | q = 1.75, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 2.32367, third order 2.32292 |
+| lens shape | q = 2.00, h = f / 100 | (1/s' - 1/f) f^3 / h^2 = 3.00113, third order 3.00000 |
+| lens aperture | h / f = 0.00100 | f / s' - 1 = 1.6667e-06, third order 1.6667e-06 |
+| lens aperture | h / f = 0.00158 | f / s' - 1 = 4.1865e-06, third order 4.1865e-06 |
+| lens aperture | h / f = 0.00251 | f / s' - 1 = 1.0516e-05, third order 1.0516e-05 |
+| lens aperture | h / f = 0.00398 | f / s' - 1 = 2.6416e-05, third order 2.6415e-05 |
+| lens aperture | h / f = 0.00631 | f / s' - 1 = 6.6359e-05, third order 6.6351e-05 |
+| lens aperture | h / f = 0.01000 | f / s' - 1 = 1.6672e-04, third order 1.6667e-04 |
+| lens aperture | h / f = 0.01585 | f / s' - 1 = 4.1897e-04, third order 4.1865e-04 |
+| lens aperture | h / f = 0.02512 | f / s' - 1 = 1.0536e-03, third order 1.0516e-03 |
+| lens aperture | h / f = 0.03981 | f / s' - 1 = 2.6545e-03, third order 2.6415e-03 |
+| lens aperture | h / f = 0.06310 | f / s' - 1 = 6.7177e-03, third order 6.6351e-03 |
+| lens aperture | h / f = 0.10000 | f / s' - 1 = 1.7199e-02, third order 1.6667e-02 |
+| lens aperture | h / f = 0.15849 | f / s' - 1 = 4.5414e-02, third order 4.1865e-02 |
+| lens aperture | h / f = 0.25119 | f / s' - 1 = 1.3135e-01, third order 1.0516e-01 |
