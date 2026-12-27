@@ -14,5 +14,7 @@ const char *fig_path(const char *name);
 int figs_lens(void);
 int figs_rlc(void);
 int figs_induction(void);
+int figs_particle(void);
+int figs_strings(void);
 
 #endif

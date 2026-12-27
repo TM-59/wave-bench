@@ -12,6 +12,8 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 2. [The thin lens](02-thin-lens.md) — image position and focal length, magnification, spherical aberration
 3. [The RLC circuit](03-rlc.md) — steady oscillation, resonance and quality factor, ringing down
 4. [Faraday induction](04-induction.md) — EMF and change of flux, the pulse of a passing magnet, magnetic braking
+5. [A charged particle in E and B fields](05-charged-particle.md) — cyclotron circle, drift in crossed fields, drift in a field with a gradient
+6. [Standing waves and beats](06-standing-waves.md) — modes of a string, the plucked string, beats
 
 ## How the pieces depend on each other
 
@@ -32,6 +34,11 @@ flowchart TD
     S10 -. "width = 2 x decay rate" .- S11["S11 ringing down"]
     S12["S12 Faraday: EMF = -dflux/dt"] --> S13["S13 pulse of a passing magnet"]
     S12 --> S14["S14 magnetic braking in a tube"]
+    S15["S15 cyclotron circle r = mv/qB"] --> S16["S16 drift E x B / B^2"]
+    S15 --> S17["S17 gradient drift v r / 2l"]
+    S16 --> S17
+    S18["S18 modes f_n = n v / 2L"] --> S19["S19 plucked string: sum of modes"]
+    S18 --> S20["S20 beats: 1 / difference of f"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -52,6 +59,12 @@ flowchart TD
 | S12 | The EMF around a ring is the change of the flux through it, and the force on the charges of a moving ring | [4](04-induction.md) | `figures/induction-flux.svg` | `src/induction.c#dipole_field`, `src/induction.c#coil_flux`, `src/induction.c#coil_emf`, `src/induction.c#coil_motional_emf`, `src/induction.c#axial_flux`, `src/induction.c#axial_emf` | `tests/test_induction.c#test_dipole_field`, `tests/test_induction.c#test_flux_through_a_coil`, `tests/test_induction.c#test_emf_is_the_change_of_flux` |
 | S13 | A passing magnet makes two pulses with peaks at $\pm a/2$ and an area that does not depend on the speed | [4](04-induction.md) | `figures/induction-pulse.svg` | `src/induction.c#coil_emf` | `tests/test_induction.c#test_emf_pulse` |
 | S14 | A conducting tube brakes a falling magnet with $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ times its speed | [4](04-induction.md) | `figures/induction-fall.svg`, `figures/induction-rings.svg` | `src/induction.c#brake_coefficient`, `src/induction.c#brake_terminal_speed`, `src/induction.c#brake_fall` | `tests/test_induction.c#test_magnetic_braking` |
+| S15 | Across a magnetic field a charge runs on a circle of radius $mv/\lvert q\rvert B$ with the period $2\pi m/\lvert q\rvert B$ | [5](05-charged-particle.md) | `figures/particle-circles.svg`, `figures/particle-steps.svg` | `src/particle.c#boris_start`, `src/particle.c#boris_step`, `src/particle.c#measured_circle`, `src/particle.c#cyclotron_radius`, `src/particle.c#cyclotron_frequency` | `tests/test_particle.c#test_cyclotron_circle`, `tests/test_particle.c#test_boris_error`, `tests/test_particle.c#test_speed_is_constant` |
+| S16 | Crossed fields move every charge with $\mathbf E\times\mathbf B/B^2$ | [5](05-charged-particle.md) | `figures/particle-drift.svg` | `src/particle.c#measured_drift`, `src/particle.c#exb_drift` | `tests/test_particle.c#test_exb_drift`, `tests/test_particle.c#test_velocity_filter`, `tests/test_particle.c#test_acceleration_along_b` |
+| S17 | In a field that grows over the length $\ell$ the circle drifts with $vr/2\ell$, opposite for opposite charges | [5](05-charged-particle.md) | `figures/particle-gradient.svg` | `src/particle.c#gradient_drift`, `src/particle.c#measured_gradient_drift` | `tests/test_particle.c#test_gradient_drift` |
+| S18 | A string with fixed ends has the frequencies $nv/2L$ and nodes at the multiples of $L/n$ | [6](06-standing-waves.md) | `figures/strings-modes.svg`, `figures/strings-dispersion.svg` | `src/strings.c#string_start`, `src/strings.c#string_step`, `src/strings.c#measured_mode_frequency`, `src/strings.c#string_speed`, `src/strings.c#string_mode_frequency`, `src/strings.c#string_lattice_frequency` | `tests/test_strings.c#test_mode_frequencies`, `tests/test_strings.c#test_lattice_dispersion`, `tests/test_strings.c#test_nodes` |
+| S19 | A plucked string repeats after $2L/v$ and contains mode $n$ with $2h\sin(n\pi a)/n^2\pi^2a(1 - a)$ | [6](06-standing-waves.md) | `figures/strings-pluck.svg`, `figures/strings-spectrum.svg` | `src/strings.c#pluck_amplitude`, `src/strings.c#measured_pluck_amplitude` | `tests/test_strings.c#test_shape_returns`, `tests/test_strings.c#test_pluck_spectrum` |
+| S20 | Two tones beat with the period $1/\lvert f_1 - f_2\rvert$ | [6](06-standing-waves.md) | `figures/strings-beats.svg` | `src/strings.c#beat_period`, `src/strings.c#measured_beat_period` | `tests/test_strings.c#test_beat_period` |
 
 ## Checks and tolerances
 
@@ -78,6 +91,19 @@ flowchart TD
 | `test_emf_is_the_change_of_flux` | on the axis, beside it, tilted on a slanting path: $-\mathrm d\Phi/\mathrm dt$ against the line integral of the force | 1e-7 (relative) |
 | `test_emf_pulse` | 0.5 and 4 m/s: peak height; its place; area of a pulse against the flux; whole area | 1e-4; one step; 1e-6; 1e-6 |
 | `test_magnetic_braking` | sum over rings against $k$; speed after 1, 2, 20 time constants; energy balance | 1e-5; 1e-5; 1e-6 (relative) |
+| `test_cyclotron_circle` | electron, proton, alpha particle, two fields and speeds, 1000 steps per turn: radius and period | 1e-5 (relative) |
+| `test_boris_error` | 10, 40, 160 steps per turn: radius and period against the known error of the method | 1e-11 (relative) |
+| `test_speed_is_constant` | $10^5$ long steps in a field that varies: speed; way along the field | 1e-12 (relative) |
+| `test_exb_drift` | three particles, two initial velocities, oblique fields: mean velocity over 50 turns | 1e-9 (relative) |
+| `test_velocity_filter` | proton at $E/B$: distance from the line; 1 % faster: $2\Delta v/\omega$ | 1e-12; 1e-5 (relative) |
+| `test_acceleration_along_b` | way along parallel fields against $v_0t + \tfrac12(qE/m)t^2$ | 1e-12 (relative) |
+| `test_gradient_drift` | three particles, $r/\ell = 0.01$: drift against $vr/2\ell$, with its sign | 1e-3 (relative) |
+| `test_mode_frequencies` | modes 1 to 5, 200 segments: measured frequency against $nv/2L$ at the Courant numbers 0.9 and 1 | 1e-4; 1e-7 (relative) |
+| `test_lattice_dispersion` | mode 3 on 10, 20, 40 segments: frequency against the known error of the points | 1e-5 (relative) |
+| `test_nodes` | mode 3: largest motion of the nodes in 5000 steps; of an antinode | 1e-11; 1e-3 |
+| `test_shape_returns` | plucked string after $L/v$ and $2L/v$ against the first shape | 1e-12 |
+| `test_pluck_spectrum` | plucked at 1/4: modes 1 to 10 against the formula; the missing modes 4 and 8 | 1e-3 (relative); 1e-10 |
+| `test_beat_period` | tensions 1, 3, 10 % apart: ten beats against $1/\lvert f_1 - f_2\rvert$ | 2e-3 (relative) |
 
 ## Public functions that state no law
 

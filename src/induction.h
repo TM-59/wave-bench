@@ -3,9 +3,7 @@
 #ifndef INDUCTION_H
 #define INDUCTION_H
 
-typedef struct {
-    double x, y, z;
-} Vec3;
+#include "vec3.h"
 
 /* The vacuum permeability in N/A^2 (4 pi 1e-7 to nine digits). */
 #define MU0 1.25663706e-6
