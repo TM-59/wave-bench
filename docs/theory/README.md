@@ -12,6 +12,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 2. [The thin lens](02-thin-lens.md) — image position and focal length, magnification, spherical aberration
 3. [The RLC circuit](03-rlc.md) — steady oscillation, resonance and quality factor, ringing down
 4. [Faraday induction](04-induction.md) — EMF and change of flux, the pulse of a passing magnet, magnetic braking
+5. [A charged particle in E and B fields](05-charged-particle.md) — cyclotron circle, drift in crossed fields, drift in a field with a gradient
 
 ## How the pieces depend on each other
 
@@ -32,6 +33,9 @@ flowchart TD
     S10 -. "width = 2 x decay rate" .- S11["S11 ringing down"]
     S12["S12 Faraday: EMF = -dflux/dt"] --> S13["S13 pulse of a passing magnet"]
     S12 --> S14["S14 magnetic braking in a tube"]
+    S15["S15 cyclotron circle r = mv/qB"] --> S16["S16 drift E x B / B^2"]
+    S15 --> S17["S17 gradient drift v r / 2l"]
+    S16 --> S17
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -52,6 +56,9 @@ flowchart TD
 | S12 | The EMF around a ring is the change of the flux through it, and the force on the charges of a moving ring | [4](04-induction.md) | `figures/induction-flux.svg` | `src/induction.c#dipole_field`, `src/induction.c#coil_flux`, `src/induction.c#coil_emf`, `src/induction.c#coil_motional_emf`, `src/induction.c#axial_flux`, `src/induction.c#axial_emf` | `tests/test_induction.c#test_dipole_field`, `tests/test_induction.c#test_flux_through_a_coil`, `tests/test_induction.c#test_emf_is_the_change_of_flux` |
 | S13 | A passing magnet makes two pulses with peaks at $\pm a/2$ and an area that does not depend on the speed | [4](04-induction.md) | `figures/induction-pulse.svg` | `src/induction.c#coil_emf` | `tests/test_induction.c#test_emf_pulse` |
 | S14 | A conducting tube brakes a falling magnet with $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ times its speed | [4](04-induction.md) | `figures/induction-fall.svg`, `figures/induction-rings.svg` | `src/induction.c#brake_coefficient`, `src/induction.c#brake_terminal_speed`, `src/induction.c#brake_fall` | `tests/test_induction.c#test_magnetic_braking` |
+| S15 | Across a magnetic field a charge runs on a circle of radius $mv/\lvert q\rvert B$ with the period $2\pi m/\lvert q\rvert B$ | [5](05-charged-particle.md) | `figures/particle-circles.svg`, `figures/particle-steps.svg` | `src/particle.c#boris_start`, `src/particle.c#boris_step`, `src/particle.c#measured_circle`, `src/particle.c#cyclotron_radius`, `src/particle.c#cyclotron_frequency` | `tests/test_particle.c#test_cyclotron_circle`, `tests/test_particle.c#test_boris_error`, `tests/test_particle.c#test_speed_is_constant` |
+| S16 | Crossed fields move every charge with $\mathbf E\times\mathbf B/B^2$ | [5](05-charged-particle.md) | `figures/particle-drift.svg` | `src/particle.c#measured_drift`, `src/particle.c#exb_drift` | `tests/test_particle.c#test_exb_drift`, `tests/test_particle.c#test_velocity_filter`, `tests/test_particle.c#test_acceleration_along_b` |
+| S17 | In a field that grows over the length $\ell$ the circle drifts with $vr/2\ell$, opposite for opposite charges | [5](05-charged-particle.md) | `figures/particle-gradient.svg` | `src/particle.c#gradient_drift`, `src/particle.c#measured_gradient_drift` | `tests/test_particle.c#test_gradient_drift` |
 
 ## Checks and tolerances
 
@@ -78,6 +85,13 @@ flowchart TD
 | `test_emf_is_the_change_of_flux` | on the axis, beside it, tilted on a slanting path: $-\mathrm d\Phi/\mathrm dt$ against the line integral of the force | 1e-7 (relative) |
 | `test_emf_pulse` | 0.5 and 4 m/s: peak height; its place; area of a pulse against the flux; whole area | 1e-4; one step; 1e-6; 1e-6 |
 | `test_magnetic_braking` | sum over rings against $k$; speed after 1, 2, 20 time constants; energy balance | 1e-5; 1e-5; 1e-6 (relative) |
+| `test_cyclotron_circle` | electron, proton, alpha particle, two fields and speeds, 1000 steps per turn: radius and period | 1e-5 (relative) |
+| `test_boris_error` | 10, 40, 160 steps per turn: radius and period against the known error of the method | 1e-11 (relative) |
+| `test_speed_is_constant` | $10^5$ long steps in a field that varies: speed; way along the field | 1e-12 (relative) |
+| `test_exb_drift` | three particles, two initial velocities, oblique fields: mean velocity over 50 turns | 1e-9 (relative) |
+| `test_velocity_filter` | proton at $E/B$: distance from the line; 1 % faster: $2\Delta v/\omega$ | 1e-12; 1e-5 (relative) |
+| `test_acceleration_along_b` | way along parallel fields against $v_0t + \tfrac12(qE/m)t^2$ | 1e-12 (relative) |
+| `test_gradient_drift` | three particles, $r/\ell = 0.01$: drift against $vr/2\ell$, with its sign | 1e-3 (relative) |
 
 ## Public functions that state no law
 
