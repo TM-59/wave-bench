@@ -73,13 +73,19 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         return -1;
     }
     double pw = W - ML - MR, ph = H - MT - MB;
+    int named = 0;
+    for (int s = 0; s < nseries; s++) {
+        named += series[s].name != NULL;
+    }
+    int rows = (named + 1) / 2;
+    int height = H + (named > 0 ? 18 * rows + 16 : 0); /* the legend below the axis label */
 #define PX(v) (ML + ((v) - x0) / (x1 - x0) * pw)
 #define PY(v) (MT + ph - ((v) - y0) / (y1 - y0) * ph)
     fprintf(fp,
             "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" width=\"%d\" "
             "height=\"%d\" font-family=\"sans-serif\" font-size=\"12\">\n",
-            W, H, W, H);
-    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, H);
+            W, height, W, height);
+    fprintf(fp, "<rect width=\"%d\" height=\"%d\" fill=\"#ffffff\"/>\n", W, height);
     fprintf(fp, "<text x=\"%d\" y=\"26\" font-size=\"16\" font-weight=\"bold\" fill=\"#222\">",
             ML);
     text(fp, chart->title);
@@ -136,52 +142,24 @@ int svg_plot(const char *path, const Chart *chart, const Series *series, int nse
         }
     }
     fprintf(fp, "</g>\n");
-    /* Legend on a white card, in the first corner that covers the least of the data. */
-    int named = 0;
-    for (int s = 0; s < nseries; s++) {
-        named += series[s].name != NULL;
-    }
-    double lh = 18 * named + 8, lx = 0, ly = 0;
-    long least = -1;
-    for (int corner = 0; corner < 4 && named > 0; corner++) {
-        double cx = corner % 2 ? ML + 6 : ML + pw - 230, cy = corner / 2 ? MT + ph - lh - 4 : MT + 4;
-        long covered = 0;
-        for (int s = 0; s < nseries; s++) {
-            const Series *sr = &series[s];
-            for (int i = 0; i < sr->count; i++) {
-                /* 20 points along each segment, so that long straight lines count too */
-                int parts = i + 1 < sr->count && sr->style != SVG_DOTS ? 20 : 1;
-                for (int k = 0; k < parts; k++) {
-                    double f = k / 20.0, x = PX(sr->x[i]), y = PY(sr->y[i]);
-                    if (parts > 1) {
-                        x += f * (PX(sr->x[i + 1]) - x);
-                        y += f * (PY(sr->y[i + 1]) - y);
-                    }
-                    covered += x > cx - 6 && x < cx + 230 && y > cy - 6 && y < cy + lh + 6;
-                }
-            }
-        }
-        if (least < 0 || covered < least) {
-            least = covered;
-            lx = cx;
-            ly = cy;
-        }
-    }
+    /* Legend in two columns below the plot, where it cannot cover the data. */
     if (named > 0) {
         fprintf(fp,
-                "<rect x=\"%.0f\" y=\"%.0f\" width=\"224\" height=\"%.0f\" fill=\"#ffffff\" "
+                "<rect x=\"%d\" y=\"%d\" width=\"%.0f\" height=\"%d\" fill=\"#ffffff\" "
                 "fill-opacity=\"0.9\" stroke=\"#ccc\"/>\n",
-                lx, ly, lh);
+                ML, H, pw, 18 * rows + 8);
     }
-    for (int s = 0, row = 0; s < nseries; s++) {
+    for (int s = 0, entry = 0; s < nseries; s++) {
         if (!series[s].name) {
             continue;
         }
-        double ky = ly + 12 + 18 * row++;
-        if (series[s].style == SVG_DOTS) {
+        double lx = ML + entry % 2 * pw / 2, ky = H + 13 + 18 * (entry / 2);
+        entry++;
+        if (series[s].style != SVG_LINE) {
             fprintf(fp, "<circle cx=\"%.0f\" cy=\"%.0f\" r=\"4\" fill=\"%s\"/>", lx + 14, ky,
                     series[s].color);
-        } else {
+        }
+        if (series[s].style != SVG_DOTS) {
             fprintf(fp,
                     "<line x1=\"%.0f\" y1=\"%.0f\" x2=\"%.0f\" y2=\"%.0f\" stroke=\"%s\" "
                     "stroke-width=\"2\"/>",

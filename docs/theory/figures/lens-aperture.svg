@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
-<rect width="720" height="420" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
 <text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Focus error of a biconvex lens</text>
 <line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
 <line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
@@ -49,7 +49,7 @@
 <circle cx="532.0" cy="115.6" r="3.5" fill="#d62728"/>
 <circle cx="574.0" cy="91.0" r="3.5" fill="#d62728"/>
 </g>
-<rect x="76" y="48" width="224" height="44" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
-<line x1="82" y1="60" x2="98" y2="60" stroke="#555555" stroke-width="2"/><text x="104" y="64" fill="#222">third-order theory</text>
-<circle cx="90" cy="78" r="4" fill="#d62728"/><text x="104" y="82" fill="#222">traced rays</text>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#555555" stroke-width="2"/><text x="98" y="437" fill="#222">third-order theory</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><text x="413" y="437" fill="#222">traced rays</text>
 </svg>
