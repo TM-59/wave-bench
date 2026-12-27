@@ -64,3 +64,11 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | rlc ringing | R = 2 ohm | omega = 9999.49991 rad/s, decay rate 99.999998 1/s |
 | rlc ringing | R = 10 ohm | omega = 9987.49210 rad/s, decay rate 499.999982 1/s |
 | rlc ringing | R = 50 ohm | omega = 9682.45834 rad/s, decay rate 2499.999923 1/s |
+| induction flux | magnet in the ring | on the axis 15.707963 uWb, 8 mm beside it 17.927876 uWb |
+| induction flux | tilted magnet on a slanting path | EMF 0.187169891 mV from the flux, 0.187169891 mV from the force |
+| induction pulse | 0.5 m/s | peak 0.337191 mV at 10.0 mm, area up to 200 mm 15.692488 uWb |
+| induction pulse | 1 m/s | peak 0.674382 mV at 10.0 mm, area up to 200 mm 15.692488 uWb |
+| induction pulse | 2 m/s | peak 1.348764 mV at 10.0 mm, area up to 200 mm 15.692488 uWb |
+| induction fall | after 100 ms | 0.145554 m/s, 12.4106 mm; lost height 0.4565532 mJ = heat 0.4168297 mJ + motion 0.0397236 mJ |
+| induction fall | copper tube | k = 0.252440 kg/s from rings of 2 mm, 0.252440 from the formula; terminal speed 0.145728 m/s, time constant 14.8550 ms |
+| induction rings | rings of 1 mm up to 30 mm | together 36.78186 mN of the weight 36.78750 mN, 0.8695 of it within one radius |

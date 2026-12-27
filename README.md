@@ -54,6 +54,22 @@ A coil, a capacitor and a resistor in series with a source ([src/rlc.c](src/rlc.
 | Amplitude of the current from $\omega_0/2$ to $2\omega_0$ | $V_0/\lvert Z\rvert$ | 3.4e-7 | 1e-5 |
 | Decay rate without a source | $R/2L$ | 3.6e-8 | 1e-6 |
 
+### Faraday induction
+
+A magnet moving near a ring and falling through a copper tube ([src/induction.c](src/induction.c), theory in [docs/theory/04-induction.md](docs/theory/04-induction.md)). The flux is integrated over a surface; the EMF comes from its change and, independently, from the magnetic force on the charges of a moving ring.
+
+![EMF of a passing magnet](docs/theory/figures/induction-pulse.svg)
+
+![Fall through a copper tube](docs/theory/figures/induction-fall.svg)
+
+| Check | Theory | Largest relative error | Tolerance |
+|---|---|---|---|
+| Change of the flux, also for a tilted magnet on a slanting path | line integral of the force | 6.8e-10 | 1e-7 |
+| Peak of the pulse at $z = \pm a/2$ | $\frac{3\mu_0mv}{4a^2}(4/5)^{5/2}$ | 1.0e-10 | 1e-4 |
+| Area of a pulse, 0.5 and 4 m/s | difference of the flux | 1.3e-10 | 1e-6 |
+| Braking force of the tube over the speed | $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ | 7.0e-7 | 1e-5 |
+| Heat and motion against the lost height | energy conservation | 4.0e-9 | 1e-6 |
+
 ## Running
 
 ```sh
@@ -68,7 +84,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Waves, optics and electromagnetism: interference and diffraction, Faraday induction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
+Waves, optics and electromagnetism: interference and diffraction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
 
 ## License
 
