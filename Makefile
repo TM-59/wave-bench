@@ -4,7 +4,7 @@ LDLIBS  += -lm
 PYTHON  ?= python3
 
 # Each model is src/<model>.c with tests/test_<model>.c.
-MODELS  := refraction lens rlc induction particle
+MODELS  := refraction lens rlc induction particle strings
 SRC     := $(MODELS:%=src/%.c) src/ode.c
 TESTS   := $(MODELS:%=test_%)
 HEADERS := $(wildcard src/*.h)
