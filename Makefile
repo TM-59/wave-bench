@@ -3,18 +3,30 @@ CFLAGS  ?= -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror
 LDLIBS  += -lm
 PYTHON  ?= python3
 
-MODEL   := src/refraction.c
-HEADERS := src/refraction.h
+# Each model is src/<model>.c with tests/test_<model>.c.
+MODELS  := refraction
+SRC     := $(MODELS:%=src/%.c)
+TESTS   := $(MODELS:%=test_%)
+HEADERS := $(wildcard src/*.h)
+FIGS    := tests/theory_figs.c $(wildcard tests/figs_*.c)
 
 .PHONY: all test check clean theory-figs theory-check
-all: test_refraction theory_figs
+all: $(TESTS) theory_figs
 
-test_refraction: $(MODEL) tests/test_refraction.c $(HEADERS) tests/check.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) tests/test_refraction.c $(LDLIBS)
+test_%: tests/test_%.c $(SRC) $(HEADERS) tests/check.h
+	$(CC) $(CFLAGS) -o $@ $(SRC) $< $(LDLIBS)
 
 # Unit tests of the models against theory.
-test: test_refraction
-	./test_refraction
+test: $(TESTS)
+	@set -e; for t in $(TESTS); do echo "== $$t"; ./$$t; done
+
+# Regenerates the figures of docs/theory and docs/theory/figures/values.md.
+theory_figs: $(SRC) src/svg.c $(FIGS) $(HEADERS) tests/figs.h
+	$(CC) $(CFLAGS) -o $@ $(SRC) src/svg.c $(FIGS) $(LDLIBS)
+
+theory-figs: theory_figs
+	mkdir -p docs/theory/figures
+	./theory_figs docs/theory/figures
 
 # Fails when a statement has no figure, a figure or link is broken, a function or test named in
 # docs/theory is gone, or a public function is undocumented.
@@ -24,13 +36,5 @@ theory-check:
 # Build, tests and the theory handbook check.
 check: all test theory-check
 
-# Regenerates the figures of docs/theory and docs/theory/figures/values.md.
-theory_figs: $(MODEL) src/svg.c tests/theory_figs.c $(HEADERS) src/svg.h
-	$(CC) $(CFLAGS) -o $@ $(MODEL) src/svg.c tests/theory_figs.c $(LDLIBS)
-
-theory-figs: theory_figs
-	mkdir -p docs/theory/figures
-	./theory_figs docs/theory/figures
-
 clean:
-	rm -f test_refraction theory_figs
+	rm -f $(TESTS) theory_figs
