@@ -60,7 +60,7 @@ while its amplitude decays as $e^{-\gamma t}$: $Q/\pi$ oscillations for a factor
 
 ![Ringing down](figures/rlc-ringing.svg)
 
-*Figure: current after the charged capacitor is connected, for three values of $Q$; dashed the envelope $e^{-\gamma t}$ for $Q$ = 10.*
+*Figure: current after the charged capacitor is connected, for three values of $Q$; grey the envelope $e^{-\gamma t}$ for $Q$ = 10.*
 
 **Assumptions and where they break.** For $Q \le 1/2$ the charge creeps to zero without oscillating.
 

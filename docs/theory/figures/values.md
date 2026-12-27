@@ -58,3 +58,9 @@ Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
 | lens aperture | h / f = 0.10000 | f / s' - 1 = 1.7199e-02, third order 1.6667e-02 |
 | lens aperture | h / f = 0.15849 | f / s' - 1 = 4.5414e-02, third order 4.1865e-02 |
 | lens aperture | h / f = 0.25119 | f / s' - 1 = 1.3135e-01, third order 1.0516e-01 |
+| rlc resonance | R = 2 ohm | current peak at 9999.9999 rad/s, half power at 9900.500 and 10100.500, omega0 / width = 49.999999; capacitor peak at 9999.000 |
+| rlc resonance | R = 10 ohm | current peak at 9999.9999 rad/s, half power at 9512.492 and 10512.492, omega0 / width = 10.000000; capacitor peak at 9974.969 |
+| rlc resonance | R = 50 ohm | current peak at 9999.9999 rad/s, half power at 7807.764 and 12807.764, omega0 / width = 2.000000; capacitor peak at 9354.143 |
+| rlc ringing | R = 2 ohm | omega = 9999.49991 rad/s, decay rate 99.999998 1/s |
+| rlc ringing | R = 10 ohm | omega = 9987.49210 rad/s, decay rate 499.999982 1/s |
+| rlc ringing | R = 50 ohm | omega = 9682.45834 rad/s, decay rate 2499.999923 1/s |

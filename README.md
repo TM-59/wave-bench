@@ -41,6 +41,19 @@ Rays traced by Snell's law through two spherical surfaces ([src/lens.c](src/lens
 | Spherical aberration at $h = f/100$, three shapes, three object distances | $1/s'_h - 1/s'_0$ | third-order formula | 0.063 % | 1 % |
 | Shape with the least aberration, parallel light, $n = 1.5$ | $q$ = 0.71429 | $2(n^2 - 1)/(n + 2)$ = 0.71429 | 4e-6 | 1 % |
 
+### The RLC circuit
+
+A coil, a capacitor and a resistor in series with a source ([src/rlc.c](src/rlc.c), theory in [docs/theory/03-rlc.md](docs/theory/03-rlc.md)). Kirchhoff's law is integrated in time; the resonance curve and the decay are read off the runs.
+
+![Resonance curves](docs/theory/figures/rlc-resonance.svg)
+
+| Check ($Q$ = 50, 10, 2) | Theory | Largest relative error | Tolerance |
+|---|---|---|---|
+| Frequency of the largest current | $1/\sqrt{LC}$ | 1.3e-8 | 1e-6 |
+| Width at half power and $Q = \omega_0/\Delta\omega$ | $R/L$ and $\sqrt{L/C}/R$ | 1.3e-8 | 1e-4 |
+| Amplitude of the current from $\omega_0/2$ to $2\omega_0$ | $V_0/\lvert Z\rvert$ | 3.4e-7 | 1e-5 |
+| Decay rate without a source | $R/2L$ | 3.6e-8 | 1e-6 |
+
 ## Running
 
 ```sh
@@ -55,7 +68,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Waves, optics and electromagnetism: interference and diffraction, RLC resonance, Faraday induction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
+Waves, optics and electromagnetism: interference and diffraction, Faraday induction, charged particles in E and B fields, standing waves and the acoustic Doppler effect.
 
 ## License
 

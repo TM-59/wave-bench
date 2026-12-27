@@ -12,5 +12,6 @@ const char *fig_path(const char *name);
 
 /* One per model, in tests/figs_<model>.c. Returns 0. */
 int figs_lens(void);
+int figs_rlc(void);
 
 #endif
