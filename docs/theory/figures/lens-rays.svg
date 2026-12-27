@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="sans-serif" font-size="12">
+<rect width="720" height="420" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Rays through a biconvex lens, f = 100 mm</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-160</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-20</text>
+<line x1="133.0" y1="44" x2="133.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="332.0" x2="700" y2="332.0" stroke="#e3e3e3"/>
+<text x="133.0" y="382" text-anchor="middle" fill="#444">-110</text>
+<text x="62" y="336.0" text-anchor="end" fill="#444">-16</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">-60</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">-12</text>
+<line x1="259.0" y1="44" x2="259.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="268.0" x2="700" y2="268.0" stroke="#e3e3e3"/>
+<text x="259.0" y="382" text-anchor="middle" fill="#444">-10</text>
+<text x="62" y="272.0" text-anchor="end" fill="#444">-8</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">40</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">-4</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">90</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">140</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">4</text>
+<line x1="511.0" y1="44" x2="511.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="140.0" x2="700" y2="140.0" stroke="#e3e3e3"/>
+<text x="511.0" y="382" text-anchor="middle" fill="#444">190</text>
+<text x="62" y="144.0" text-anchor="end" fill="#444">8</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">240</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">12</text>
+<line x1="637.0" y1="44" x2="637.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="76.0" x2="700" y2="76.0" stroke="#e3e3e3"/>
+<text x="637.0" y="382" text-anchor="middle" fill="#444">290</text>
+<text x="62" y="80.0" text-anchor="end" fill="#444">16</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">340</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">20</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">x (mm)</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">y (mm), stretched</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="82.6,204.0 272.5,300.5 277.0,300.8 687.4,190.2 "/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="82.6,204.0 271.8,252.1 277.7,252.3 687.4,199.2 "/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="82.6,204.0 271.6,204.0 277.9,204.0 687.4,204.0 "/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="82.6,204.0 271.8,155.9 277.7,155.7 687.4,208.8 "/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="82.6,204.0 272.5,107.5 277.0,107.2 687.4,217.8 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="82.6,140.0 272.5,300.8 276.9,302.1 687.4,325.0 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="82.6,140.0 271.8,252.1 277.7,253.7 687.4,335.8 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="82.6,140.0 271.6,204.0 277.9,205.4 687.4,341.8 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="82.6,140.0 271.8,156.0 277.7,157.1 687.4,347.1 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="82.6,140.0 272.5,107.8 277.0,108.5 687.4,355.8 "/>
+<polyline fill="none" stroke="#555555" stroke-width="2" points="273.7,348.0 273.5,340.8 273.3,333.6 273.1,326.4 272.9,319.2 272.8,312.0 272.6,304.8 272.5,297.6 272.3,290.4 272.2,283.2 272.1,276.0 272.0,268.8 271.9,261.6 271.9,254.4 271.8,247.2 271.7,240.0 271.7,232.8 271.6,225.6 271.6,218.4 271.6,211.2 271.6,204.0 271.6,196.8 271.6,189.6 271.6,182.4 271.7,175.2 271.7,168.0 271.8,160.8 271.9,153.6 271.9,146.4 272.0,139.2 272.1,132.0 272.2,124.8 272.3,117.6 272.5,110.4 272.6,103.2 272.8,96.0 272.9,88.8 273.1,81.6 273.3,74.4 273.5,67.2 273.7,60.0 "/>
+<polyline fill="none" stroke="#555555" stroke-width="2" points="275.8,348.0 276.0,340.8 276.2,333.6 276.4,326.4 276.6,319.2 276.7,312.0 276.9,304.8 277.0,297.6 277.2,290.4 277.3,283.2 277.4,276.0 277.5,268.8 277.6,261.6 277.6,254.4 277.7,247.2 277.8,240.0 277.8,232.8 277.9,225.6 277.9,218.4 277.9,211.2 277.9,204.0 277.9,196.8 277.9,189.6 277.9,182.4 277.8,175.2 277.8,168.0 277.7,160.8 277.6,153.6 277.6,146.4 277.5,139.2 277.4,132.0 277.3,124.8 277.2,117.6 277.0,110.4 276.9,103.2 276.7,96.0 276.6,88.8 276.4,81.6 276.2,74.4 276.0,67.2 275.8,60.0 "/>
+<polyline fill="none" stroke="#bbbbbb" stroke-width="2" points="70.0,204.0 700.0,204.0 "/>
+</g>
+<rect x="470" y="48" width="224" height="62" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="476" y1="60" x2="492" y2="60" stroke="#d62728" stroke-width="2"/><text x="498" y="64" fill="#222">from a point on the axis</text>
+<line x1="476" y1="78" x2="492" y2="78" stroke="#1f77b4" stroke-width="2"/><text x="498" y="82" fill="#222">from a point 8 mm above it</text>
+<line x1="476" y1="96" x2="492" y2="96" stroke="#555555" stroke-width="2"/><text x="498" y="100" fill="#222">surfaces of the lens</text>
+</svg>

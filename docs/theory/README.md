@@ -9,6 +9,9 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 ## Pages
 
 1. [Snell's law and total internal reflection](01-refraction.md) — Fermat's principle, the vector form, the critical angle, the Fresnel equations, layered media
+2. [The thin lens](02-thin-lens.md) — image position and focal length, magnification, spherical aberration
+3. [The RLC circuit](03-rlc.md) — steady oscillation, resonance and quality factor, ringing down
+4. [Faraday induction](04-induction.md) — EMF and change of flux, the pulse of a passing magnet, magnetic braking
 
 ## How the pieces depend on each other
 
@@ -21,6 +24,14 @@ flowchart TD
     S03 --> S04
     S02 --> S05["S05 layered media keep n sin θ"]
     S03 --> S05
+    S02 --> S06["S06 thin lens: 1/s + 1/s' = 1/f"]
+    S05 --> S07["S07 magnification -s'/s"]
+    S06 --> S07
+    S06 --> S08["S08 spherical aberration grows as h^2"]
+    S09["S09 RLC circuit: steady oscillation V / Z"] --> S10["S10 resonance at 1/sqrt(LC), width R/L"]
+    S10 -. "width = 2 x decay rate" .- S11["S11 ringing down"]
+    S12["S12 Faraday: EMF = -dflux/dt"] --> S13["S13 pulse of a passing magnet"]
+    S12 --> S14["S14 magnetic braking in a tube"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -32,6 +43,15 @@ flowchart TD
 | S03 | Critical angle $\theta_c = \arcsin(n_2/n_1)$ and total internal reflection | [1](01-refraction.md) | `figures/rays.svg` | `src/refraction.c#critical_angle`, `src/refraction.c#refract_vector` | `tests/test_refraction.c#test_total_internal_reflection_beyond_critical_angle` |
 | S04 | Fresnel reflectance and transmittance, $R + T = 1$, Brewster's angle | [1](01-refraction.md) | `figures/fresnel.svg` | `src/refraction.c#fresnel`, `src/refraction.c#brewster_angle` | `tests/test_refraction.c#test_fresnel_energy_and_limits` |
 | S05 | Layered media keep $n\sin\theta$; slab shift; reflection at a layer | [1](01-refraction.md) | `figures/layers.svg` | `src/refraction.c#trace_layers` | `tests/test_refraction.c#test_layered_ray_keeps_invariant` |
+| S06 | $1/s + 1/s' = 1/f$ with $1/f = (n - 1)(1/r_1 - 1/r_2)$, from rays traced by Snell's law | [2](02-thin-lens.md) | `figures/lens-rays.svg`, `figures/lens-image.svg` | `src/lens.c#lens_trace`, `src/lens.c#lens_image`, `src/lens.c#lens_focus`, `src/lens.c#lens_focal_length`, `src/lens.c#lens_image_distance` | `tests/test_lens.c#test_lens_image_position` |
+| S07 | The magnification is $-s'/s$; the ray through the middle goes straight on | [2](02-thin-lens.md) | `figures/lens-magnification.svg` | `src/lens.c#lens_magnification` | `tests/test_lens.c#test_lens_magnification`, `tests/test_lens.c#test_lens_central_ray` |
+| S08 | Rays at the height $h$ miss the image by an amount $\propto h^2$ that depends on shape and position | [2](02-thin-lens.md) | `figures/lens-aberration.svg`, `figures/lens-aperture.svg` | `src/lens.c#lens_aberration`, `src/lens.c#lens_best_shape` | `tests/test_lens.c#test_lens_spherical_aberration`, `tests/test_lens.c#test_lens_best_shape` |
+| S09 | The current in a driven RLC circuit is $V_0/\sqrt{R^2 + X^2}$ and lags by $\arctan(X/R)$ | [3](03-rlc.md) | `figures/rlc-phase.svg` | `src/rlc.c#rlc_rhs`, `src/rlc.c#rlc_measure`, `src/rlc.c#rlc_current`, `src/rlc.c#rlc_phase`, `src/ode.c#ode_rk4` | `tests/test_rlc.c#test_rk4_order`, `tests/test_rlc.c#test_rlc_steady_state` |
+| S10 | It is largest at $1/\sqrt{LC}$, with the width $R/L$ at half power | [3](03-rlc.md) | `figures/rlc-resonance.svg` | `src/rlc.c#rlc_resonance`, `src/rlc.c#rlc_quality`, `src/rlc.c#rlc_measured_peak`, `src/rlc.c#rlc_measured_half_power` | `tests/test_rlc.c#test_rlc_resonance_frequency`, `tests/test_rlc.c#test_rlc_width`, `tests/test_rlc.c#test_rlc_capacitor_peak` |
+| S11 | Without a source the oscillation decays at the rate $R/2L$ | [3](03-rlc.md) | `figures/rlc-ringing.svg` | `src/rlc.c#rlc_ring_down` | `tests/test_rlc.c#test_rlc_ring_down` |
+| S12 | The EMF around a ring is the change of the flux through it, and the force on the charges of a moving ring | [4](04-induction.md) | `figures/induction-flux.svg` | `src/induction.c#dipole_field`, `src/induction.c#coil_flux`, `src/induction.c#coil_emf`, `src/induction.c#coil_motional_emf`, `src/induction.c#axial_flux`, `src/induction.c#axial_emf` | `tests/test_induction.c#test_dipole_field`, `tests/test_induction.c#test_flux_through_a_coil`, `tests/test_induction.c#test_emf_is_the_change_of_flux` |
+| S13 | A passing magnet makes two pulses with peaks at $\pm a/2$ and an area that does not depend on the speed | [4](04-induction.md) | `figures/induction-pulse.svg` | `src/induction.c#coil_emf` | `tests/test_induction.c#test_emf_pulse` |
+| S14 | A conducting tube brakes a falling magnet with $\frac{45}{1024}\mu_0^2m^2\sigma w/a^4$ times its speed | [4](04-induction.md) | `figures/induction-fall.svg`, `figures/induction-rings.svg` | `src/induction.c#brake_coefficient`, `src/induction.c#brake_terminal_speed`, `src/induction.c#brake_fall` | `tests/test_induction.c#test_magnetic_braking` |
 
 ## Checks and tolerances
 
@@ -42,6 +62,22 @@ flowchart TD
 | `test_total_internal_reflection_beyond_critical_angle` | glass → air $\theta_c$ against 41.8103149°; transmitted just below, reflected just above; reflection angle | 1e-9 rad; 1e-12 rad |
 | `test_fresnel_energy_and_limits` | $R + T$ against 1; normal incidence against $((n_1 - n_2)/(n_1 + n_2))^2$; $R_p$ at Brewster's angle; $R$ beyond $\theta_c$ | 1e-12; 1e-12; 1e-20; exact |
 | `test_layered_ray_keeps_invariant` | $n_k\sin\theta_k$ along the ray, exit angle, slab shift against $h\sin(\theta_0 - \theta_1)/\cos\theta_1$, return angle after reflection | 1e-12 |
+| `test_lens_image_position` | four lenses, five object distances: crossing of traced rays at $h = 0.0002f$ against $s'$ | 1e-5 (relative) |
+| `test_lens_magnification` | the same with an object point $0.0002f$ beside the axis: height of the image against $-s'/s$ | 1e-5 (relative) |
+| `test_lens_central_ray` | direction of the ray through the middle, 0.1 rad | 1e-12 |
+| `test_lens_spherical_aberration` | three shapes, three object distances, $h = f/100$: traced $1/s'_h - 1/s'_0$ against the third-order formula | 1 % |
+| `test_lens_best_shape` | shape factor with the least traced error for parallel light against 0.714 | 1 % |
+| `test_rk4_order` | one period of an undamped oscillator with 100 and 200 steps: observed order against 4 | 5 % |
+| `test_rlc_steady_state` | $Q$ = 50, 10, 2 and $\omega/\omega_0$ from 0.5 to 2: current, capacitor voltage; phase; mean power | 1e-5 (relative); 1e-5 rad; 2e-5 (relative) |
+| `test_rlc_resonance_frequency` | frequency of the largest measured current against $1/\sqrt{LC}$ | 1e-6 (relative) |
+| `test_rlc_width` | measured width at half power against $R/L$ and $\omega_0/\Delta\omega$ against $Q$; geometric mean against $\omega_0$ | 1e-4; 1e-5 (relative) |
+| `test_rlc_capacitor_peak` | peak of the capacitor voltage against $\omega_0\sqrt{1 - 1/2Q^2}$; its value at $\omega_0$ against $QV_0$ | 1e-6; 1e-5 (relative) |
+| `test_rlc_ring_down` | five free periods: frequency against $\omega_d$, decay rate against $R/2L$ | 1e-6 (relative) |
+| `test_dipole_field` | field on the axis and beside it | 1e-12 (relative) |
+| `test_flux_through_a_coil` | five positions on the axis: flux through a hemisphere against the formula | 1e-9 (relative) |
+| `test_emf_is_the_change_of_flux` | on the axis, beside it, tilted on a slanting path: $-\mathrm d\Phi/\mathrm dt$ against the line integral of the force | 1e-7 (relative) |
+| `test_emf_pulse` | 0.5 and 4 m/s: peak height; its place; area of a pulse against the flux; whole area | 1e-4; one step; 1e-6; 1e-6 |
+| `test_magnetic_braking` | sum over rings against $k$; speed after 1, 2, 20 time constants; energy balance | 1e-5; 1e-5; 1e-6 (relative) |
 
 ## Public functions that state no law
 
