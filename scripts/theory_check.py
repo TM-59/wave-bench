@@ -1,6 +1,7 @@
 """Check docs/theory against the code (Python standard library only).
 
-Fails when a statement has no section or no figure, a figure or a link is broken, a function or
+Fails when a statement has no section or no figure, a figure or a link is broken,
+the legend of a figure covers data, a function or
 test named in the handbook no longer exists (or a test is defined but never run), a test run by
 make test is missing from the handbook, or a public function of src/*.h is in neither table.
 
@@ -22,6 +23,39 @@ LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # A declaration starts at the beginning of a line with a return type: "Fresnel fresnel(",
 # "double vec2_angle(", "RayPath trace_layers(". Continuation lines are indented and do not match.
 PROTOTYPE = re.compile(r"^(?:[A-Za-z_]\w*[ \*]+)+([A-Za-z_]\w*)\(", re.MULTILINE)
+
+
+def attribute(tag: str, name: str) -> float:
+    found = re.search(rf'\b{name}="([-\d.]+)"', tag)
+    return float(found.group(1)) if found else 0.0
+
+
+def covered_by_legend(svg: str) -> bool | None:
+    """Whether a curve or dot of a chart of src/svg.c passes under its legend card; None without one."""
+    card = re.search(r'<rect [^>]*fill-opacity="0.9" stroke="#ccc"/>', svg)
+    plot = re.search(r'<clipPath id="plot">(<rect [^>]*/>)', svg)
+    if not card or not plot:
+        return None
+    # Only what is inside both the card and the plot can hide data: curves are clipped to the plot.
+    boxes = [(attribute(r, "x"), attribute(r, "y"), attribute(r, "x") + attribute(r, "width"),
+              attribute(r, "y") + attribute(r, "height")) for r in (card.group(0), plot.group(1))]
+    x0, y0 = max(b[0] for b in boxes), max(b[1] for b in boxes)
+    x1, y1 = min(b[2] for b in boxes), min(b[3] for b in boxes)
+
+    def inside(x: float, y: float) -> bool:
+        return x0 < x < x1 and y0 < y < y1
+
+    data = svg.split('<g clip-path="url(#plot)">')[1].split("</g>")[0]
+    if any(inside(attribute(c, "cx"), attribute(c, "cy")) for c in re.findall(r"<circle [^>]*>", data)):
+        return True
+    for points in re.findall(r'<polyline [^>]*points="([^"]*)"', data):
+        path = [tuple(map(float, pair.split(","))) for pair in points.split()]
+        for (ax, ay), (bx, by) in zip(path, path[1:]):
+            steps = max(1, round(abs(bx - ax) + abs(by - ay)))  # at least one sample per pixel
+            if any(inside(ax + (bx - ax) * k / steps, ay + (by - ay) * k / steps)
+                   for k in range(steps + 1)):
+                return True
+    return False
 
 
 def main() -> int:
@@ -99,6 +133,11 @@ def main() -> int:
         for target in LINK.findall(text):
             if "://" not in target and not (THEORY / target).exists():
                 errors.append(f"{name}: broken link {target}")
+
+    for figure in sorted((THEORY / "figures").glob("*.svg")):
+        svg = figure.read_text(encoding="utf-8")
+        if '<clipPath id="plot">' in svg and covered_by_legend(svg) is not False:
+            errors.append(f"figures/{figure.name}: the legend is missing or covers a curve or a dot")
 
     referenced = {name for _, name in REF.findall(index)}
     for file, name in REF.findall(index):
