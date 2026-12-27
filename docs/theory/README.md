@@ -9,6 +9,7 @@ Why the program is correct, from the repository alone: every law, theorem and nu
 ## Pages
 
 1. [Snell's law and total internal reflection](01-refraction.md) — Fermat's principle, the vector form, the critical angle, the Fresnel equations, layered media
+2. [The thin lens](02-thin-lens.md) — image position and focal length, magnification, spherical aberration
 
 ## How the pieces depend on each other
 
@@ -21,6 +22,10 @@ flowchart TD
     S03 --> S04
     S02 --> S05["S05 layered media keep n sin θ"]
     S03 --> S05
+    S02 --> S06["S06 thin lens: 1/s + 1/s' = 1/f"]
+    S05 --> S07["S07 magnification -s'/s"]
+    S06 --> S07
+    S06 --> S08["S08 spherical aberration grows as h^2"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -32,6 +37,9 @@ flowchart TD
 | S03 | Critical angle $\theta_c = \arcsin(n_2/n_1)$ and total internal reflection | [1](01-refraction.md) | `figures/rays.svg` | `src/refraction.c#critical_angle`, `src/refraction.c#refract_vector` | `tests/test_refraction.c#test_total_internal_reflection_beyond_critical_angle` |
 | S04 | Fresnel reflectance and transmittance, $R + T = 1$, Brewster's angle | [1](01-refraction.md) | `figures/fresnel.svg` | `src/refraction.c#fresnel`, `src/refraction.c#brewster_angle` | `tests/test_refraction.c#test_fresnel_energy_and_limits` |
 | S05 | Layered media keep $n\sin\theta$; slab shift; reflection at a layer | [1](01-refraction.md) | `figures/layers.svg` | `src/refraction.c#trace_layers` | `tests/test_refraction.c#test_layered_ray_keeps_invariant` |
+| S06 | $1/s + 1/s' = 1/f$ with $1/f = (n - 1)(1/r_1 - 1/r_2)$, from rays traced by Snell's law | [2](02-thin-lens.md) | `figures/lens-rays.svg`, `figures/lens-image.svg` | `src/lens.c#lens_trace`, `src/lens.c#lens_image`, `src/lens.c#lens_focus`, `src/lens.c#lens_focal_length`, `src/lens.c#lens_image_distance` | `tests/test_lens.c#test_lens_image_position` |
+| S07 | The magnification is $-s'/s$; the ray through the middle goes straight on | [2](02-thin-lens.md) | `figures/lens-magnification.svg` | `src/lens.c#lens_magnification` | `tests/test_lens.c#test_lens_magnification`, `tests/test_lens.c#test_lens_central_ray` |
+| S08 | Rays at the height $h$ miss the image by an amount $\propto h^2$ that depends on shape and position | [2](02-thin-lens.md) | `figures/lens-aberration.svg`, `figures/lens-aperture.svg` | `src/lens.c#lens_aberration`, `src/lens.c#lens_best_shape` | `tests/test_lens.c#test_lens_spherical_aberration`, `tests/test_lens.c#test_lens_best_shape` |
 
 ## Checks and tolerances
 
@@ -42,6 +50,11 @@ flowchart TD
 | `test_total_internal_reflection_beyond_critical_angle` | glass → air $\theta_c$ against 41.8103149°; transmitted just below, reflected just above; reflection angle | 1e-9 rad; 1e-12 rad |
 | `test_fresnel_energy_and_limits` | $R + T$ against 1; normal incidence against $((n_1 - n_2)/(n_1 + n_2))^2$; $R_p$ at Brewster's angle; $R$ beyond $\theta_c$ | 1e-12; 1e-12; 1e-20; exact |
 | `test_layered_ray_keeps_invariant` | $n_k\sin\theta_k$ along the ray, exit angle, slab shift against $h\sin(\theta_0 - \theta_1)/\cos\theta_1$, return angle after reflection | 1e-12 |
+| `test_lens_image_position` | four lenses, five object distances: crossing of traced rays at $h = 0.0002f$ against $s'$ | 1e-5 (relative) |
+| `test_lens_magnification` | the same with an object point $0.0002f$ beside the axis: height of the image against $-s'/s$ | 1e-5 (relative) |
+| `test_lens_central_ray` | direction of the ray through the middle, 0.1 rad | 1e-12 |
+| `test_lens_spherical_aberration` | three shapes, three object distances, $h = f/100$: traced $1/s'_h - 1/s'_0$ against the third-order formula | 1 % |
+| `test_lens_best_shape` | shape factor with the least traced error for parallel light against 0.714 | 1 % |
 
 ## Public functions that state no law
 
